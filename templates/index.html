@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vehicle Classification AI</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+radial-gradient(circle at top left,#0ea5e9,transparent 20%),
+radial-gradient(circle at bottom right,#2563eb,transparent 25%),
+#070b17;
+min-height:100vh;
+color:white;
+padding:50px 20px;
+}
+
+.container-main{
+max-width:1100px;
+margin:auto;
+}
+
+.glass-card{
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.08);
+backdrop-filter:blur(25px);
+border-radius:40px;
+padding:50px;
+box-shadow:0 0 50px rgba(0,191,255,.15);
+}
+
+.title{
+font-size:70px;
+font-weight:800;
+text-align:center;
+background:linear-gradient(to right,#38bdf8,#60a5fa);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+text-align:center;
+font-size:24px;
+color:#cbd5e1;
+margin-top:10px;
+margin-bottom:40px;
+}
+
+.upload-box{
+padding:40px;
+border-radius:30px;
+border:2px dashed rgba(255,255,255,.2);
+background:rgba(255,255,255,.05);
+}
+
+.form-control{
+padding:18px;
+border-radius:18px;
+font-size:18px;
+}
+
+.btn-predict{
+width:100%;
+border:none;
+padding:22px;
+font-size:24px;
+font-weight:700;
+border-radius:20px;
+background:linear-gradient(
+to right,
+#0ea5e9,
+#2563eb
+);
+color:white;
+margin-top:30px;
+transition:.3s;
+}
+
+.btn-predict:hover{
+transform:translateY(-3px);
+box-shadow:0 0 35px rgba(37,99,235,.5);
+}
+
+.info-box{
+margin-top:40px;
+padding:35px;
+border-radius:30px;
+background:rgba(255,255,255,.05);
+}
+
+.info-title{
+font-size:32px;
+font-weight:700;
+margin-bottom:20px;
+text-align:center;
+}
+
+.info-item{
+font-size:22px;
+margin-bottom:15px;
+}
+
+.result-box{
+margin-top:40px;
+padding:40px;
+border-radius:35px;
+background:rgba(255,255,255,.06);
+text-align:center;
+}
+
+.prediction{
+font-size:75px;
+font-weight:800;
+color:#38bdf8;
+text-shadow:0 0 30px rgba(56,189,248,.4);
+}
+
+.confidence{
+font-size:28px;
+margin-top:15px;
+color:#d1d5db;
+}
+
+.vehicle-image{
+width:100%;
+max-width:550px;
+border-radius:25px;
+margin-top:30px;
+box-shadow:0 0 40px rgba(0,191,255,.25);
+}
+
+.footer{
+margin-top:30px;
+text-align:center;
+color:#94a3b8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container-main">
+
+<div class="glass-card">
+
+<h1 class="title">
+🚘 Vehicle Classification AI
+</h1>
+
+<p class="subtitle">
+Implementasi Algoritma Random Forest untuk
+Klasifikasi Jenis Kendaraan Berbasis Web
+Menggunakan Flask
+</p>
+
+<form
+action="/predict"
+method="POST"
+enctype="multipart/form-data">
+
+<div class="upload-box">
+
+<h3 class="text-center mb-4">
+Upload Gambar Kendaraan
+</h3>
+
+<input
+type="file"
+name="image"
+class="form-control"
+required>
+
+</div>
+
+<button class="btn-predict">
+🔍 Prediksi Sekarang
+</button>
+
+</form>
+
+<div class="info-box">
+
+<h3 class="info-title">
+📊 Informasi Model
+</h3>
+
+<div class="info-item">
+<b>Algoritma:</b> Random Forest
+</div>
+
+<div class="info-item">
+<b>Jumlah Dataset:</b>
+{{ total_dataset }} Gambar
+</div>
+
+<div class="info-item">
+<b>Jumlah Kelas:</b>
+{{ total_class }}
+</div>
+
+<div class="info-item">
+<b>Ukuran Gambar:</b>
+{{ image_size }}
+</div>
+
+<div class="info-item">
+<b>Akurasi Model:</b>
+{{ accuracy }}
+</div>
+
+</div>
+
+{% if error %}
+
+<div class="alert alert-danger mt-4">
+{{ error }}
+</div>
+
+{% endif %}
+
+{% if prediction %}
+
+<div class="result-box">
+
+<h2 class="mb-4">
+Hasil Prediksi
+</h2>
+
+<div class="prediction">
+{{ prediction }}
+</div>
+
+<div class="confidence">
+Tingkat Keyakinan:
+<b>{{ confidence }}%</b>
+</div>
+
+<img
+src="{{ image_path }}"
+class="vehicle-image">
+
+</div>
+
+{% endif %}
+
+</div>
+
+<div class="footer">
+© 2026 Vehicle Classification AI | Random Forest
+</div>
+
+</div>
+
+</body>
+</html>
